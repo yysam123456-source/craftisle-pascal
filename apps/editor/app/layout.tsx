@@ -1,4 +1,3 @@
-import { Agentation } from 'agentation'
 import { GeistPixelSquare } from 'geist/font/pixel'
 import { Barlow } from 'next/font/google'
 import localFont from 'next/font/local'
@@ -31,14 +30,14 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${GeistPixelSquare.variable} ${barlow.variable}`}
       lang="en"
     >
-      <head>
-        {process.env.NODE_ENV === 'development' && (
-          <script async crossOrigin="anonymous" src="//unpkg.com/react-scan/dist/auto.global.js" />
-        )}
-      </head>
+      <head />
+      {/* react-scan disabled: shows component overlay on hover in dev mode */}
+      {/* {process.env.NODE_ENV === 'development' && (
+        <script async crossOrigin="anonymous" src="//unpkg.com/react-scan/dist/auto.global.js" />
+      )} */}
       <body className="font-sans">
         <ClientBootstrap>{children}</ClientBootstrap>
-        {process.env.NODE_ENV === 'development' && <Agentation />}
+        {/* Agentation disabled: dev tool that shows component overlays on hover */}
       </body>
     </html>
   )
